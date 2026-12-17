@@ -1,0 +1,12 @@
+{
+    "releases": [
+        {
+            "kind": "deploy",
+            "version": "0.6.1",
+            "label": "ALPHA",
+            "source": "7410c35882bb64592342a4b670b3583fdf80eb8b",
+            "date": "2026-12-18 01:26",
+            "notes": "첫 미리보기: Mac mini·MacBook 작업 반영(UFO 최종 v1, 행성 1~6 모델, 속도 22·65m/s, 태양 2.5배, 사운드 1차, 모바일 조작, 웹사이트 버전)"
+        }
+    ]
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Still Alive..</title>
+  <script type="module" crossorigin src="/still-alive-preview/assets/main-C8DWMSjW.js"></script>
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/paths-Dw8jbS4n.js">
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/preload-helper-DxW2cGcX.js">
+  <link rel="stylesheet" crossorigin href="/still-alive-preview/assets/main-CkJKcxKt.css">
+</head>
+<body>
+    <canvas class="js-canvas"></canvas>
+
+    <!--
+        로딩·시작 화면 (기능 검증용 임시 디자인: 고장 난 계기판).
+        직접 디자인한 화면으로 바꿀 때는 이 블록과 sources/ui/loading.css만 고치면 돼요. 지킬 약속:
+        - 바깥 요소에 data-ui-root="loading" (코드가 이 요소를 찾아요)
+        - 진행률은 CSS 변수 --progress (0~1)로 들어와요. 게이지·바늘·글자 모두 이 값으로 움직이게 만들면 돼요
+        - 상태 클래스: .is-ready (준비 끝, 버튼 보이기) .is-hidden (닫힘)
+        - data-ui="start" 시작 버튼, data-ui="skip" 건너뛰기 버튼, data-ui="percent" 퍼센트 글자 (없어도 돼요)
+        - data-text="이름" 요소에는 content/site.json의 ui 문구가 들어가요
+        사라지는 시간은 ui.json의 loading.exitDuration
+    -->
+    <div class="intro" data-ui-root="loading" style="--progress: 0">
+        <div class="intro-panel">
+            <div class="intro-dial">
+                <span class="intro-dial-e">E</span>
+                <span class="intro-dial-f">F</span>
+                <div class="intro-needle"></div>
+                <div class="intro-dial-cap"></div>
+            </div>
+            <div class="intro-gauge">
+                <span class="intro-gauge-label" data-text="fuel"></span>
+                <div class="intro-gauge-track"><div class="intro-gauge-fill"></div></div>
+                <span class="intro-gauge-percent" data-ui="percent">0%</span>
+            </div>
+            <p class="intro-status" data-text="loading"></p>
+            <div class="intro-buttons">
+                <button class="intro-start" data-ui="start" data-text="start" type="button"></button>
+                <button class="intro-skip" data-ui="skip" data-text="skip" type="button"></button>
+            </div>
+        </div>
+    </div>
+    <p class="hint js-hint" data-text="hint"></p>
+
+    <!--
+        게임 UI 틀 (기능 검증용 디자인). 직접 디자인한 UI로 바꿀 때는 이 틀과 sources/ui/*.css만 고치면 돼요.
+        - data-ui="이름": 코드가 값을 넣는 곳. 이름만 지켜 주세요 (docs/specs/13-interactions.md)
+        - data-text="이름": content/site.json의 ui 문구가 들어가고, 언어를 바꾸면 따라 바뀌어요
+        - 색·글꼴·모서리는 ui.json의 tokens → CSS 변수 --ui-accent, --ui-font … 로 들어와요
+        팝업 형식 세 가지: 구석 알림(ui-notification), 가운데 위 배너(ui-banner), 전체 화면 패널(ui-panel)
+    -->
+    <template id="ui-speedometer">
+        <div class="speedometer">
+            <!-- 태양 열 경고 (계기판 바로 위): 열이 warnAt 이상이면 is-hot, criticalAt 이상이면 is-critical (world.json reactions.sun).
+                 data-ui="heat-fill"(열 막대) · "heat-temp"(선체 온도). 문구는 heatWarning·heatCritical -->
+            <div class="speedometer-heat" aria-live="polite">
+                <span class="speedometer-heat-icon">▲</span>
+                <span class="speedometer-heat-text">
+                    <span class="speedometer-heat-warning" data-text="heatWarning"></span>
+                    <span class="speedometer-heat-critical" data-text="heatCritical"></span>
+                </span>
+                <span class="speedometer-heat-temp" data-ui="heat-temp"></span>
+                <div class="speedometer-heat-track"><div class="speedometer-heat-fill" data-ui="heat-fill"></div></div>
+            </div>
+            <div class="speedometer-dial">
+                <div class="speedometer-needle" data-ui="needle"></div>
+                <div class="speedometer-readout"><span data-ui="speed">0</span><small data-text="speedUnit"></small></div>
+                <div class="speedometer-boost" data-text="boostLabel"></div>
+            </div>
+            <div class="speedometer-fuel">
+                <span class="speedometer-fuel-label" data-text="fuelLabel"></span>
+                <div class="speedometer-fuel-track"><div class="speedometer-fuel-fill" data-ui="fuel-fill"></div></div>
+                <span class="speedometer-fuel-value" data-ui="fuel">100</span>
+            </div>
+            <!-- 복구율 (7-3): data-ui="restore-fill"(막대) · "restore"(숫자). 오를 때 is-repairing -->
+            <div class="speedometer-restore">
+                <span class="speedometer-restore-label" data-text="restorationLabel"></span>
+                <div class="speedometer-restore-track"><div class="speedometer-restore-fill" data-ui="restore-fill"></div></div>
+                <span class="speedometer-restore-value" data-ui="restore">0%</span>
+            </div>
+        </div>
+    </template>
+
+    <!-- 미니맵 (임시 레이더 디자인): data-ui="view"(둥근 창) · "layer"(아이콘이 들어가는 층) · "ufo"(가운데 UFO 화살표)
+         아이콘은 코드가 .minimap-icon 요소를 만들어 넣어요. 종류 클래스: is-sun · is-planet · is-blackhole · is-viewed(열람 완료)
+         이미지로 바꾸려면 ui.json components.minimap.icons에 static/ 기준 경로를 넣어요 (docs/CONTENT_GUIDE.md) -->
+    <template id="ui-minimap">
+        <div class="minimap">
+            <div class="minimap-view" data-ui="view">
+                <svg class="minimap-orbits" data-ui="orbits" aria-hidden="true"></svg>
+                <div class="minimap-layer" data-ui="layer"></div>
+                <div class="minimap-grid" aria-hidden="true"></div>
+                <div class="minimap-ufo" data-ui="ufo"></div>
+                <!-- 탐사 스캔 범위 밖 방향 화살표 (7-10) -->
+                <div class="minimap-arrow" data-ui="arrow"></div>
+            </div>
+            <!-- 탐사 스캔 충전 (7-10): 해금 뒤에만 보여요. 충전 중 is-charging, 다 차면 is-ready -->
+            <div class="minimap-scan" data-ui="scan"><span class="minimap-scan-key">E</span><span data-text="scanLabel"></span></div>
+        </div>
+    </template>
+
+    <!-- 언어 전환: data-language="코드" 버튼, 지금 언어에는 .is-active -->
+    <template id="ui-language">
+        <div class="language" role="group" data-text-label="languageLabel">
+            <button type="button" data-language="en">EN</button>
+            <button type="button" data-language="ko">KO</button>
+        </div>
+    </template>
+
+    <!-- 1) 구석 알림: 연료 충전, 경고, 체크포인트 통과 … 종류 색은 --kind-color -->
+    <template id="ui-notification">
+        <div class="notification">
+            <span class="notification-icon" data-ui="icon"></span>
+            <div class="notification-text">
+                <strong data-ui="title"></strong>
+                <span data-ui="detail"></span>
+            </div>
+        </div>
+    </template>
+
+    <!-- 2) 가운데 위 배너: 탐사 데이터 획득, 아이템 첫 획득, 보상 해금 … 이미지·순번·진행률 포함 -->
+    <template id="ui-banner">
+        <div class="banner">
+            <div class="banner-image" data-ui="image"><span data-ui="icon"></span></div>
+            <div class="banner-text">
+                <span class="banner-label" data-ui="label"></span>
+                <strong class="banner-title" data-ui="title"></strong>
+                <span class="banner-detail" data-ui="detail"></span>
+                <div class="banner-progress"><div class="banner-progress-fill" data-ui="progress"></div></div>
+            </div>
+            <span class="banner-count" data-ui="count"></span>
+        </div>
+    </template>
+
+    <!-- 3) 전체 화면 패널: 프로젝트 오버레이, 나중에 수집 도감. 안쪽 내용은 data-ui="content"에 들어가요 -->
+    <template id="ui-panel">
+        <div class="panel" role="dialog" aria-modal="true">
+            <div class="panel-backdrop" data-ui="backdrop"></div>
+            <div class="panel-window" data-ui="window">
+                <button class="panel-close" type="button" data-ui="close" data-text-label="close">✕</button>
+                <div class="panel-scroll" data-ui="scroll"><div data-ui="content"></div></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 프로젝트 오버레이 내용 (패널 안). 이미지·링크·태그는 목록이라 코드가 data-ui 자리에 하나씩 넣어요 -->
+    <template id="ui-minigames">
+        <section class="minigames-hud" hidden>
+            <strong data-ui="title"></strong><span data-ui="clock"></span>
+            <span data-ui="goal"></span><span data-ui="best"></span>
+            <span class="minigames-status" data-ui="status" aria-live="polite"></span>
+            <button data-ui="start" data-text="miniStart" type="button"></button>
+            <button data-ui="stop" data-text="miniStop" type="button"></button>
+        </section>
+    </template>
+    <template id="ui-time-trial">
+        <div class="time-trial" hidden>
+            <div class="time-trial-hud">
+                <span data-ui="status"></span><span data-ui="clock"></span>
+                <span data-ui="progress"></span><span data-ui="best"></span>
+            </div>
+            <span class="time-trial-arrow" data-ui="arrow" aria-hidden="true" hidden>➤</span>
+        </div>
+    </template>
+    <template id="ui-rescue">
+        <button type="button" class="rescue-button" data-text-label="rescueHold">
+            <span data-text="rescueHold"></span>
+            <progress max="1" value="0" data-ui="progress" data-text-label="rescueHold"></progress>
+        </button>
+    </template>
+    <template id="ui-codex-button">
+        <button class="codex-button" type="button" aria-expanded="false" aria-controls="codex" data-action="toggle-codex">
+            <span class="codex-icon" data-ui="icon" aria-hidden="true"></span>
+            <span data-text="codexTitle"></span><span class="codex-new" data-ui="badge" data-text="codexNew" hidden></span>
+        </button>
+    </template>
+    <template id="ui-codex">
+        <section class="codex" id="codex" aria-labelledby="codex-title">
+            <header class="codex-header">
+                <h1 id="codex-title" data-text="codexTitle"></h1>
+                <div class="codex-summary">
+                    <label for="codex-progress" data-text="codexRecovery"></label>
+                    <output data-ui="percent"></output>
+                    <progress id="codex-progress" data-ui="progress" max="100"></progress>
+                    <div data-ui="breakdown"></div>
+                    <ul class="codex-milestones" data-ui="milestones"></ul>
+                    <button class="codex-ending" type="button" data-ui="ending" hidden></button>
+                </div>
+            </header>
+            <div class="codex-tabs" role="tablist" data-text-label="codexTabList" data-ui="tabs"></div>
+            <section class="codex-content" role="tabpanel" tabindex="0" id="codex-content" data-ui="body"></section>
+        </section>
+    </template>
+    <!--
+        히든 엔딩 (Ending.js, 8단계 임시 디자인). 조종석 DO NOT PRESS 버튼(임시 자리) + 연출 막
+        data-ui: top·bottom 위아래 검은 띠(높이 = ufo.json ending.letterbox), caption 자막, flash 충돌 번쩍임, skip 건너뛰기
+    -->
+    <!--
+        소리 설정 (SoundToggle.js, 11단계 임시 디자인). data-ui: toggle 버튼, popover 창, mute 음소거, volume 전체 음량, categories 분류별 줄(ui-sound-row)
+    -->
+    <template id="ui-sound">
+        <div class="sound">
+            <button class="sound-toggle" type="button" data-ui="toggle" aria-expanded="false" aria-controls="sound-popover"><span class="sound-icon" aria-hidden="true"></span></button>
+            <div class="sound-popover" id="sound-popover" data-ui="popover" role="group" data-text-label="soundLabel" hidden>
+                <p class="sound-title" data-text="soundLabel"></p>
+                <button class="sound-mute" type="button" data-ui="mute"></button>
+                <label class="sound-row is-master"><span data-text="soundVolume"></span><input type="range" min="0" max="1" step="0.05" data-ui="volume" data-text-label="soundVolume"></label>
+                <div class="sound-categories" data-ui="categories"></div>
+            </div>
+        </div>
+    </template>
+    <template id="ui-sound-row">
+        <label class="sound-row"><span data-ui="label"></span><input type="range" min="0" max="1" step="0.05"></label>
+    </template>
+    <template id="ui-ending-button">
+        <button class="ending-button" type="button"></button>
+    </template>
+    <template id="ui-ending">
+        <div class="ending" role="dialog" aria-modal="true" data-text-label="endingTitle">
+            <div class="ending-bar is-top" data-ui="top"></div>
+            <div class="ending-bar is-bottom" data-ui="bottom"></div>
+            <div class="ending-flash" data-ui="flash"></div>
+            <p class="ending-caption" data-ui="caption" aria-live="polite"></p>
+            <button class="ending-skip" type="button" data-ui="skip" data-text="endingSkip"></button>
+        </div>
+    </template>
+    <template id="ui-codex-tab">
+        <button type="button" role="tab" aria-controls="codex-content" data-action="codex-tab">
+            <span data-ui="label"></span><span class="codex-new" data-ui="badge" data-text="codexNew" hidden></span>
+        </button>
+    </template>
+    <template id="ui-codex-card">
+        <article class="codex-card">
+            <div class="codex-card-art" data-ui="art" aria-hidden="true"></div>
+            <div class="codex-card-copy">
+                <h3 data-ui="title"></h3>
+                <p data-ui="status"></p>
+                <p data-ui="detail"></p>
+            </div>
+            <button type="button" data-ui="action" hidden></button>
+        </article>
+    </template>
+
+    <template id="ui-project">
+        <article class="project">
+            <div class="project-hero" data-ui="hero"><span data-text="noImage"></span></div>
+            <header class="project-header">
+                <span class="project-meta" data-ui="meta"></span>
+                <h1 class="project-title" data-ui="title"></h1>
+                <p class="project-summary" data-ui="summary"></p>
+                <ul class="project-tags" data-ui="tags"></ul>
+            </header>
+            <div class="project-body" data-ui="description"></div>
+            <div class="project-media" data-ui="media"></div>
+            <div class="project-links" data-ui="links"></div>
+        </article>
+    </template>
+
+    <!--
+        프로젝트 이미지·영상 한 칸. data-ui="frame" 안에 <img>·<video>·<iframe>이 들어가요.
+        클래스: .is-image .is-video .is-embed, .is-full(가로 꽉) .is-half(반반), .is-loaded(불러온 뒤)
+    -->
+    <template id="ui-media">
+        <figure class="media">
+            <div class="media-frame" data-ui="frame"></div>
+            <figcaption class="media-caption" data-ui="caption"></figcaption>
+        </figure>
+    </template>
+
+    <!--
+        모바일 터치 조작 (TouchControls.js). 터치하면 나타나요 (html.is-touch).
+        data-ui="stick" 조이스틱 바탕, data-ui="knob" 손잡이, data-action = 동작 이름(controls.json keys와 같음)
+        버튼 상태 클래스: .is-held(누르는 중), disabled(지금 못 씀), hidden(아직 해금 전)
+    -->
+    <template id="ui-touch">
+        <div class="touch">
+            <div class="touch-stick" data-ui="stick"><div class="touch-knob" data-ui="knob"></div></div>
+            <div class="touch-buttons">
+                <button type="button" class="touch-button is-small" data-ui="scan" data-action="scan" data-text="touchScan" hidden></button>
+                <button type="button" class="touch-button is-small" data-ui="laser" data-action="laser" data-text="touchLaser"></button>
+                <button type="button" class="touch-button" data-ui="beam" data-action="beam" data-text="touchBeam"></button>
+                <button type="button" class="touch-button is-accent" data-ui="boost" data-action="boost" data-text="touchBoost"></button>
+                <button type="button" class="touch-button" data-ui="backward" data-action="backward" data-text="touchBack"></button>
+                <button type="button" class="touch-button" data-ui="land" data-action="land" data-text="touchLand" disabled></button>
+            </div>
+        </div>
+    </template>
+
+    <!-- 3D 위치를 따라다니는 작은 창 (이스터에그 발견 등) -->
+    <template id="ui-popup">
+        <div class="popup">
+            <strong data-ui="title"></strong>
+            <p data-ui="body"></p>
+        </div>
+    </template>
+
+    <!-- 행성 미리보기 카드 (행성 구역에 들어가면) -->
+    <template id="ui-preview">
+        <div class="preview">
+            <div class="preview-thumb" data-ui="thumb"></div>
+            <div class="preview-text">
+                <strong data-ui="title"></strong>
+                <p data-ui="body"></p>
+                <span class="preview-action" data-text="viewProject"></span>
+            </div>
+            <span class="preview-check" data-ui="check">✓</span>
+        </div>
+    </template>
+
+</body>
+</html>

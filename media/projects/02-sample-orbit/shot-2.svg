@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+<defs><radialGradient id="g" cx="30%" cy="35%" r="80%"><stop offset="0" stop-color="#b59cff" stop-opacity="0.55"/><stop offset="1" stop-color="#2a2340"/></radialGradient></defs>
+<rect width="900" height="1200" fill="#2a2340"/><rect width="900" height="1200" fill="url(#g)"/>
+<circle cx="648.0" cy="504.0" r="198.0" fill="none" stroke="#b59cff" stroke-width="10.8" opacity="0.8"/>
+<text x="63.00000000000001" y="983.9999999999999" font-family="monospace" font-size="81.0" fill="#ffffff">Orbit shot-2</text>
+<text x="63.00000000000001" y="1092.0" font-family="monospace" font-size="36.0" fill="#ffffff" opacity="0.7">900x1200</text>
+</svg>

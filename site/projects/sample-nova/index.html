@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Still Alive..</title>
+    <meta name="description" content="Portfolio — website version">
+  <script type="module" crossorigin src="/still-alive-preview/assets/site-BZqAwfmf.js"></script>
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/paths-Dw8jbS4n.js">
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/project-BaXNpv4S.js">
+  <link rel="stylesheet" crossorigin href="/still-alive-preview/assets/project-W8KpU_ct.css">
+  <link rel="stylesheet" crossorigin href="/still-alive-preview/assets/site-OQM5O4bv.css">
+</head>
+<body class="site">
+    <!--
+        웹사이트 버전 (/site, docs/specs/06-content-config.md '웹사이트 버전').
+        3D와 같은 content/ 폴더를 읽고, 모양은 이 파일의 틀과 sources/site/site.css만 따로 다듬으면 돼요.
+        - data-text="이름": content/site.json ui 문구 (언어를 바꾸면 다시 넣어요)
+        - data-ui="이름": 코드가 값을 넣는 자리
+        - 프로젝트 상세(ui-project)·이미지 칸(ui-media)은 3D 오버레이와 같은 틀·모양(sources/ui/project.css)을 써요
+    -->
+    <header class="site-header">
+        <a class="site-brand" data-ui="brand" href="/site"></a>
+        <nav class="site-nav">
+            <a class="site-3d" data-ui="view3d" hidden></a>
+            <div class="language" data-ui="language">
+                <button type="button" data-language="en">EN</button>
+                <button type="button" data-language="ko">KO</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="site-main" data-ui="main"></main>
+
+    <!-- 목록 화면 -->
+    <template id="ui-site-list">
+        <section class="site-list">
+            <div class="site-intro">
+                <h1 data-ui="name"></h1>
+                <p data-ui="intro"></p>
+                <ul class="site-contacts" data-ui="contacts"></ul>
+            </div>
+            <h2 class="site-heading" data-text="siteProjects"></h2>
+            <ol class="site-cards" data-ui="cards"></ol>
+        </section>
+    </template>
+
+    <!-- 목록의 프로젝트 카드 하나 -->
+    <template id="ui-site-card">
+        <li class="site-card">
+            <a class="site-card-link" data-ui="link">
+                <div class="site-card-thumb" data-ui="thumb"></div>
+                <div class="site-card-text">
+                    <span class="site-card-planet" data-ui="planet"></span>
+                    <strong class="site-card-title" data-ui="title"></strong>
+                    <span class="site-card-meta" data-ui="meta"></span>
+                    <p class="site-card-summary" data-ui="summary"></p>
+                </div>
+            </a>
+        </li>
+    </template>
+
+    <!-- 상세 화면: 위아래 이동 막대 + 프로젝트 내용(ui-project) -->
+    <template id="ui-site-detail">
+        <section class="site-detail">
+            <div class="site-detail-bar">
+                <a class="site-back" data-ui="back" data-text="siteBack"></a>
+                <a class="site-3d-project" data-ui="view3d" data-text="siteView3DProject" hidden></a>
+            </div>
+            <div class="site-detail-content" data-ui="content"></div>
+            <nav class="site-pager">
+                <a data-ui="prev" data-text="sitePrev"></a>
+                <a data-ui="next" data-text="siteNext"></a>
+            </nav>
+        </section>
+    </template>
+
+    <template id="ui-site-missing">
+        <section class="site-missing">
+            <p data-text="siteNotFound"></p>
+            <a data-ui="back" data-text="siteBack"></a>
+        </section>
+    </template>
+
+    <!-- 3D 오버레이와 같은 틀 (sources/index.html과 맞춰 둬요) -->
+    <template id="ui-project">
+        <article class="project">
+            <div class="project-hero" data-ui="hero"><span data-text="noImage"></span></div>
+            <header class="project-header">
+                <span class="project-meta" data-ui="meta"></span>
+                <h1 class="project-title" data-ui="title"></h1>
+                <p class="project-summary" data-ui="summary"></p>
+                <ul class="project-tags" data-ui="tags"></ul>
+            </header>
+            <div class="project-body" data-ui="description"></div>
+            <div class="project-media" data-ui="media"></div>
+            <div class="project-links" data-ui="links"></div>
+        </article>
+    </template>
+
+    <template id="ui-media">
+        <figure class="media">
+            <div class="media-frame" data-ui="frame"></div>
+            <figcaption class="media-caption" data-ui="caption"></figcaption>
+        </figure>
+    </template>
+
+</body>
+</html>
