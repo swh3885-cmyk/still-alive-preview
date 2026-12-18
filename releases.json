@@ -23,6 +23,14 @@
             "source": "9a6f7fabab598ad1fd3d3c0c4654c8ace37224b7",
             "date": "2026-12-18 02:15",
             "notes": "미리보기에서 UFO 완전 복구 상태(겉모습·기능 100%)로 시작, 저장 기록에는 쓰지 않음"
+        },
+        {
+            "kind": "deploy",
+            "version": "0.6.4",
+            "label": "ALPHA",
+            "source": "210c5ccda3e3cf2bb5b0d23c94b0de0a2b0c4f6c",
+            "date": "2026-12-18 15:40",
+            "notes": "UFO 키보드 조작 반응 개선, 행성 CRT 감지 HUD·신호음, 시작 타이틀과 부유 소품 5종(노트북 포함), 더 잔잔한 부유와 조용한 B 부스트음"
         }
     ]
 }

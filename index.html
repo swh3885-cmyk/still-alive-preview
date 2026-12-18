@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Still Alive..</title>
-  <script type="module" crossorigin src="/still-alive-preview/assets/main-CajmcdAP.js"></script>
+  <script type="module" crossorigin src="/still-alive-preview/assets/main-KidIhP2C.js"></script>
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/paths-Dw8jbS4n.js">
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/preload-helper-DxW2cGcX.js">
@@ -133,6 +133,17 @@
                 <div class="banner-progress"><div class="banner-progress-fill" data-ui="progress"></div></div>
             </div>
             <span class="banner-count" data-ui="count"></span>
+        </div>
+    </template>
+
+    <!-- 행성 감지 HUD (UI/PlanetHud.js): 프로젝트 행성에 가까워지면 관제 시스템 분석 창. 모양은 game-ui.css .hud -->
+    <template id="ui-planet-hud">
+        <div class="hud" aria-live="polite">
+            <div class="hud-head"><span class="hud-signal" data-text="hudSignal"></span><span class="hud-distance" data-ui="distance"></span></div>
+            <div class="hud-designation" data-ui="designation"></div>
+            <strong class="hud-name" data-ui="name"></strong>
+            <div class="hud-row"><span class="hud-key" data-text="hudCategory"></span><span class="hud-category" data-ui="category"></span></div>
+            <p class="hud-description" data-ui="description"></p>
         </div>
     </template>
 
