@@ -1,8 +1,8 @@
 {
     "kind": "deploy",
-    "version": "0.6.6",
+    "version": "0.6.7",
     "label": "ALPHA",
-    "source": "e8aa26f2df6323c2e3b2839b26810e77b407ec79",
-    "date": "2026-12-19 13:16",
-    "notes": "시작 위치를 45m 아래로(시작 화면에 태양 안 보임), SONG / UNHYEONG 타이틀을 행성 크기 배경으로, 가까운 부유 소품 4개 함께 이동"
+    "source": "6b86ab021baa0d4387ee295061757d4038af2312",
+    "date": "2026-12-19 14:12",
+    "notes": "배경 고양이 누운 자세·72m부터 UFO 주시·크기 6.4m, Blender로 만든 탈것 '고양이 포드' 배경 배치"
 }
