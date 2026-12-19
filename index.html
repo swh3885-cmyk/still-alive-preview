@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Still Alive..</title>
-  <script type="module" crossorigin src="/still-alive-preview/assets/main-KidIhP2C.js"></script>
+  <script type="module" crossorigin src="/still-alive-preview/assets/main-DhBcS7TR.js"></script>
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/paths-Dw8jbS4n.js">
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/preload-helper-DxW2cGcX.js">
-  <link rel="stylesheet" crossorigin href="/still-alive-preview/assets/main-CkJKcxKt.css">
+  <link rel="stylesheet" crossorigin href="/still-alive-preview/assets/main-Do5dLcKG.css">
 </head>
 <body>
     <canvas class="js-canvas"></canvas>
@@ -39,11 +39,16 @@
             </div>
             <p class="intro-status" data-text="loading"></p>
             <div class="intro-buttons">
-                <button class="intro-start" data-ui="start" data-text="start" type="button"></button>
+                <button class="intro-start" data-ui="start" type="button">
+                    <span class="intro-start-copy" data-text="start"></span>
+                    <span class="intro-boot-copy" data-text="introPower"></span>
+                </button>
                 <button class="intro-skip" data-ui="skip" data-text="skip" type="button"></button>
+                <p class="intro-boot-copy intro-boot-hint" data-text="introPowerHint"></p>
             </div>
         </div>
     </div>
+    <p class="intro-caption" data-ui-root="intro-caption" lang="en" aria-live="polite" aria-atomic="true" hidden></p>
     <p class="hint js-hint" data-text="hint"></p>
 
     <!--
