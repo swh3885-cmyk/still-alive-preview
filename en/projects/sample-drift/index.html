@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Still Alive..</title>
-  <script type="module" crossorigin src="/still-alive-preview/assets/main-h0k-Td4K.js"></script>
+  <script type="module" crossorigin src="/still-alive-preview/assets/main-CM2gjgHK.js"></script>
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/paths-Dw8jbS4n.js">
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/preload-helper-DxW2cGcX.js">
@@ -71,11 +71,8 @@
                 <span class="speedometer-heat-temp" data-ui="heat-temp"></span>
                 <div class="speedometer-heat-track"><div class="speedometer-heat-fill" data-ui="heat-fill"></div></div>
             </div>
-            <div class="speedometer-dial">
-                <div class="speedometer-needle" data-ui="needle"></div>
-                <div class="speedometer-readout"><span data-ui="speed">0</span><small data-text="speedUnit"></small></div>
-                <div class="speedometer-boost" data-text="boostLabel"></div>
-            </div>
+            <!-- 속도: 고정된 칸에서 숫자만 바뀌어요. data-ui="speed" 안에 자릿수 칸(data-digits개)을 코드가 넣어요 -->
+            <div class="speedometer-readout"><div class="speedometer-digits" data-ui="speed" data-digits="3"></div></div>
             <div class="speedometer-fuel">
                 <span class="speedometer-fuel-label" data-text="fuelLabel"></span>
                 <div class="speedometer-fuel-track"><div class="speedometer-fuel-fill" data-ui="fuel-fill"></div></div>
@@ -87,6 +84,7 @@
                 <div class="speedometer-restore-track"><div class="speedometer-restore-fill" data-ui="restore-fill"></div></div>
                 <span class="speedometer-restore-value" data-ui="restore">0%</span>
             </div>
+            <div class="speedometer-needs" data-ui="needs"></div>
         </div>
     </template>
 
@@ -149,6 +147,19 @@
             <strong class="hud-name" data-ui="name"></strong>
             <div class="hud-row"><span class="hud-key" data-text="hudCategory"></span><span class="hud-category" data-ui="category"></span></div>
             <p class="hud-description" data-ui="description"></p>
+            <i class="hud-stem"></i>
+        </div>
+    </template>
+
+    <!-- 주변 물체 홀로그램 정보 (UI/TargetTags.js): 물체를 조준하고 위로 이름·설명이 떠요. *Size는 글자 자리만 잡는 투명 글자. 모양은 game-ui.css .tag -->
+    <template id="ui-target-tag">
+        <div class="tag" aria-hidden="true">
+            <div class="tag-bracket"><i></i><i></i><i></i><i></i></div>
+            <div class="tag-line"></div>
+            <div class="tag-panel" data-ui="panel">
+                <div class="tag-head"><span class="tag-check">✓</span><strong class="tag-text"><span data-ui="nameSize"></span><b data-ui="name"></b></strong><span class="tag-distance" data-ui="distance"></span></div>
+                <p class="tag-text"><span data-ui="bodySize"></span><b data-ui="body"></b></p>
+            </div>
         </div>
     </template>
 
