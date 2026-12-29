@@ -14,17 +14,18 @@
     <meta property="og:image" content="https://swh3885-cmyk.github.io/still-alive-preview/share/default.jpg">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-  <script type="module" crossorigin src="/still-alive-preview/assets/main-Dtd-M8N0.js"></script>
+  <script type="module" crossorigin src="/still-alive-preview/assets/main-BbUeTQ_N.js"></script>
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/paths-Dw8jbS4n.js">
-  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/preload-helper-DxW2cGcX.js">
-  <link rel="stylesheet" crossorigin href="/still-alive-preview/assets/main-Mw3mUe7U.css">
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/preload-helper-D4hKrwIC.js">
+  <link rel="stylesheet" crossorigin href="/still-alive-preview/assets/main-D2_2tTBf.css">
 </head>
 <body>
     <canvas class="js-canvas"></canvas>
 
     <!--
-        로딩·시작 화면 (기능 검증용 임시 디자인: 고장 난 계기판).
+        로딩·시작 화면. 지금은 검은 배경 + 비트맵 게임창이에요 (.is-screen, 그림은 sources/ui/LoadingScreen.js).
+        아래 intro-panel(계기판)은 재부팅 방식(ufo.json intro.mode 'boot')에서만 보여요. is-screen을 지우면 계기판으로 돌아가요.
         직접 디자인한 화면으로 바꿀 때는 이 블록과 sources/ui/loading.css만 고치면 돼요. 지킬 약속:
         - 바깥 요소에 data-ui-root="loading" (코드가 이 요소를 찾아요)
         - 진행률은 CSS 변수 --progress (0~1)로 들어와요. 게이지·바늘·글자 모두 이 값으로 움직이게 만들면 돼요
@@ -33,7 +34,20 @@
         - data-text="이름" 요소에는 content/site.json의 ui 문구가 들어가요
         사라지는 시간은 ui.json의 loading.exitDuration
     -->
-    <div class="intro" data-ui-root="loading" style="--progress: 0">
+    <div class="intro is-screen" data-ui-root="loading" style="--progress: 0">
+        <div class="intro-screen">
+            <div class="intro-zoom" data-ui="zoom"><div class="intro-stage" data-ui="stage">
+                <svg class="intro-frame" viewBox="-480 -370 960 740" aria-hidden="true"><path data-ui="tube" fill="#050605"/><path class="intro-neon" data-ui="neon" fill="none" stroke="#a6f25c" stroke-width="2.5"/></svg>
+                <canvas class="intro-crt" data-ui="screen" width="880" height="660" role="progressbar" aria-label="Loading" data-text-label="loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+                <canvas class="intro-crt intro-bloom" data-ui="bloom" width="256" height="192" aria-hidden="true"></canvas>
+                <svg class="intro-crt intro-glare" viewBox="-440 -330 880 660" aria-hidden="true">
+                    <defs><linearGradient id="intro-glare" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="#fff" stop-opacity=".015"/></linearGradient></defs>
+                    <path d="M-410-270Q-190-316 60-318L-250 296Q-330 290-410 270Q-436 0-410-270Z" fill="url(#intro-glare)"/>
+                </svg>
+                <button class="intro-hit is-play" data-ui="play" type="button" aria-label="Start" data-text-label="start"></button>
+                <a class="intro-hit is-web" data-ui="web" href="/site" aria-label="Go to website" data-text-label="introWebsite"></a>
+            </div></div>
+        </div>
         <div class="intro-panel">
             <div class="intro-dial">
                 <span class="intro-dial-e">E</span>
@@ -59,6 +73,7 @@
     </div>
     <p class="intro-caption" data-ui-root="intro-caption" lang="en" aria-live="polite" aria-atomic="true" hidden></p>
     <p class="hint js-hint" data-text="hint"></p>
+    <p class="hint intro-skip-hint" data-ui-root="intro-skip-hint" data-text="introSkipHint"></p>
 
     <!--
         게임 UI 틀 (기능 검증용 디자인). 직접 디자인한 UI로 바꿀 때는 이 틀과 sources/ui/*.css만 고치면 돼요.
