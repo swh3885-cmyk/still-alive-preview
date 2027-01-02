@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no, email=no">
+    <title>Still Alive..</title>
+    <meta name="description" content="불시착한 UFO를 타고 둘러보는 누군가의 포트폴리오">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Still Alive..">
+    <meta property="og:title" content="Still Alive..">
+    <meta property="og:description" content="불시착한 UFO를 타고 둘러보는 누군가의 포트폴리오">
+    <meta property="og:url" content="https://swh3885-cmyk.github.io/still-alive-preview/ko/site/work/">
+    <meta property="og:image" content="https://swh3885-cmyk.github.io/still-alive-preview/share/default.jpg">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/still-alive-preview/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/still-alive-preview/favicon.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="/still-alive-preview/apple-touch-icon.png">
+    <!-- 영문 글꼴 Workbench (어도비 폰트 웹 프로젝트 xqz1dfh). 약관 때문에 파일로 저장하지 않고 이 링크로만 써요. 어도비에서 폰트를 바꾸면 ?v= 숫자를 올려요(브라우저가 옛 내용을 최대 7일 기억함). 쓰는 곳과 굵기는 site.css --ui-font-display·--display-weight -->
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/xqz1dfh.css?v=3">
+  <script type="module" crossorigin src="/still-alive-preview/assets/site-UiQaRpgx.js"></script>
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/paths-CRnHNzRH.js">
+  <link rel="modulepreload" crossorigin href="/still-alive-preview/assets/project-D437etZy.js">
+  <link rel="stylesheet" crossorigin href="/still-alive-preview/assets/project-DYo49H5F.css">
+  <link rel="stylesheet" crossorigin href="/still-alive-preview/assets/site-SMTbCeEL.css">
+</head>
+<body class="site">
+    <!--
+        웹사이트 버전 (/site, docs/specs/06-content-config.md '웹사이트 버전').
+        3D와 같은 content/ 폴더를 읽고, 모양은 이 파일의 틀과 sources/site/site.css만 따로 다듬으면 돼요.
+        - data-text="이름": content/site.json ui 문구 (언어를 바꾸면 다시 넣어요)
+        - data-ui="이름": 코드가 값을 넣는 자리
+        - 이미지 칸(ui-media)은 3D 오버레이와 같은 틀이에요. 프로젝트 상세(ui-project)는 웹사이트 전용 순서예요 (data-ui 이름만 3D와 같아요)
+    -->
+    <header class="site-header" data-ui="header">
+        <div class="site-lead">
+            <a class="site-back" data-ui="headerBack" hidden></a>
+        </div>
+        <div class="site-center">
+            <a class="site-brand" data-ui="brand" href="/site"></a>
+        </div>
+        <nav class="site-nav">
+            <!-- 집 버튼은 Work에서만 보여요. 홈에는 머리말이 없어요 (site.css) -->
+            <a class="site-home-link" data-ui="home">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4.5l8.5 7"/><path d="M6 9.8v9.2h12V9.8"/><path d="M10 19v-5h4v5"/></svg>
+            </a>
+            <!-- Work에서는 그림(UFO)만, 상세에서는 글자만 보여요 -->
+            <a class="site-3d" data-ui="view3d" hidden>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7.5 10.5a4.5 4.5 0 0 1 9 0"/><ellipse cx="12" cy="12.5" rx="9.5" ry="3.2"/><path d="M8 17.5 7 20M12 18v2.5M16 17.5l1 2.5"/></svg>
+                <span data-ui="view3dText"></span>
+            </a>
+            <div class="language" data-ui="language">
+                <button type="button" data-language="en">EN</button>
+                <button type="button" data-language="ko">KO</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="site-main" data-ui="main"></main>
+
+    <!-- 홈: 글자 목록 한 장 (구성 참고 yeanji.kr). 글은 content/site.json profile, 작은 사진은 content/home/work.*·play.* -->
+    <template id="ui-site-home">
+        <section class="site-home">
+            <div>
+                <h1 data-ui="designer"></h1>
+                <p data-ui="role"></p>
+            </div>
+            <nav>
+                <a class="site-home-row" data-ui="work"><img data-ui="workImage" alt=""><span data-text="siteWork"></span><sup data-ui="count"></sup></a>
+                <a class="site-home-row" data-ui="play"><img data-ui="playImage" alt=""><span data-text="siteView3DProject"></span></a>
+            </nav>
+            <p data-ui="email"></p>
+            <div class="site-home-language" data-ui="language">
+                <button type="button" data-language="ko">KO</button>
+                <button type="button" data-language="en">EN</button>
+            </div>
+        </section>
+    </template>
+
+    <!-- 목록(Work) 화면: 대표 이미지와 프로젝트명·한 줄 설명. 사이트 이름(h1)은 화면 낭독기용이에요 -->
+    <template id="ui-site-list">
+        <section class="site-list">
+            <h1 class="site-hidden-text" data-ui="name"></h1>
+            <div class="site-cards" data-ui="cards"></div>
+        </section>
+    </template>
+
+    <!-- 목록의 프로젝트 하나: 이미지와 글 전체가 상세로 가는 링크 -->
+    <template id="ui-site-card">
+        <a class="site-card">
+            <div class="site-card-media" data-ui="media"></div>
+            <h2 data-ui="title"></h2>
+            <p data-ui="summary"></p>
+        </a>
+    </template>
+
+    <!-- 상세 화면: 프로젝트 내용(ui-project) + 다음 프로젝트(큰 사진) -->
+    <template id="ui-site-detail">
+        <section class="site-detail">
+            <div data-ui="content"></div>
+            <a class="site-next" data-ui="next">
+                <div class="site-next-media" data-ui="nextMedia"></div>
+                <p><span data-text="siteNextProject"></span> <strong data-ui="nextTitle"></strong></p>
+            </a>
+            <footer class="site-footer">
+                <ul class="site-contacts" data-ui="contacts"></ul>
+                <!-- 외부 모델 출처 (라이선스 조건이라 지우지 않아요. content/site.json credits의 project 상세에 나와요) -->
+                <ul class="site-credits" data-ui="credits"></ul>
+            </footer>
+        </section>
+    </template>
+
+    <template id="ui-site-missing">
+        <section class="site-missing">
+            <p data-text="siteNotFound"></p>
+            <a data-ui="back" data-text="siteBack"></a>
+        </section>
+    </template>
+
+    <!-- 상세 순서: 첫 사진(화면 가득) → 제목·한 줄 설명 → 글(왼쪽)·정보 표(오른쪽) → 사진들 → 링크 → 프로젝트 정보 글(왼쪽)·만든 사람들(오른쪽) -->
+    <template id="ui-project">
+        <article class="project">
+            <div class="project-hero" data-ui="hero"><span data-text="noImage"></span></div>
+            <header class="project-header">
+                <h1 class="project-title" data-ui="title"></h1>
+                <p class="project-summary" data-ui="summary"></p>
+            </header>
+            <div class="project-about">
+                <div class="project-body" data-ui="description"></div>
+                <dl class="project-rows" data-ui="info"></dl>
+            </div>
+            <div class="project-media" data-ui="media"></div>
+            <div class="project-links" data-ui="links"></div>
+            <div class="project-end" data-ui="end">
+                <section class="project-information" data-ui="informationSection">
+                    <h2 data-text="siteInformation"></h2>
+                    <div data-ui="information"></div>
+                </section>
+                <section class="project-credits" data-ui="creditSection">
+                    <h2 data-text="siteCredits"></h2>
+                    <dl class="project-rows" data-ui="creditRows"></dl>
+                </section>
+            </div>
+        </article>
+    </template>
+
+    <template id="ui-media">
+        <figure class="media">
+            <div class="media-frame" data-ui="frame"></div>
+            <figcaption class="media-caption" data-ui="caption"></figcaption>
+        </figure>
+    </template>
+
+</body>
+</html>

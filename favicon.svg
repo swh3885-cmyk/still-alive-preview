@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 브라우저 탭 아이콘: UFO. 16px에서도 보이게 큰 덩어리로만 그려요 -->
+  <path d="M8.5 15.5a7.5 9 0 0 1 15 0z" fill="#45dcb8"/>
+  <path d="M11 13.5a5 6 0 0 1 4-5.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M8 21.5 6 27M24 21.5l2 5.5" stroke="#6f7a84" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="16" cy="18.5" rx="15.5" ry="5.8" fill="#6f7a84"/>
+  <ellipse cx="16" cy="17" rx="15.5" ry="4.6" fill="#bcc5cc"/>
+  <ellipse cx="16" cy="22.6" rx="6" ry="2.4" fill="#2eea70"/>
+  <g fill="#0fa84a"><circle cx="5.5" cy="17.6" r="1.5"/><circle cx="26.5" cy="17.6" r="1.5"/></g>
+</svg>
