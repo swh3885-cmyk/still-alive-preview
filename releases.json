@@ -132,6 +132,15 @@
             "date": "2027-01-02 15:12",
             "base": "/still-alive-preview/",
             "notes": "2D 웹사이트 새 디자인: 글자 목록 홈, Works 목록, 프로젝트 상세, 영문 기본·국문, 우주선 탭 아이콘. 게임: 크리처가 먼저 찾아오고 25초 뒤 깨어남, 안전구역 좁힘"
+        },
+        {
+            "kind": "deploy",
+            "version": "0.6.17",
+            "label": "ALPHA",
+            "source": "ae458523a0dece70b29c41276b1c4257e09821b5",
+            "date": "2027-01-02 15:24",
+            "base": "/still-alive-preview/",
+            "notes": "2D 홈의 Play!를 누르면 게임 시작 버튼과 같은 효과음"
         }
     ]
 }
